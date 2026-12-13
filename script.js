@@ -257,6 +257,26 @@ categoriesBtn.addEventListener("click", () => {
   console.log("По отделам: " + list.map((item) => item.name).join(", "));
 });
 
+const ORDER = ["bubble", "selection", "insertion", "builtin"];
+const benchBtn = document.querySelector("#bench");
+const benchOut = document.querySelector("#bench-out");
+
+benchBtn.addEventListener("click", () => {
+  const big = makeProducts(1000, 7);
+  const parts = [];
+
+  console.log("нажали «1000 случайных»");
+
+  for (const key of ORDER) {
+    const res = SORTERS[key](big);
+    showResult(key, "1000 случайных", res);
+    parts.push(`${METHOD_NAMES[key]} — ${res.comparisons}`);
+  }
+
+  if (benchOut !== null) {
+    benchOut.textContent = "Сравнений: " + parts.join(", ");
+  }
+});
 // ===== Сбросить: исходный порядок =====
 document.querySelector("#reset").addEventListener("click", () => {
   state.list = [...PRODUCTS];
