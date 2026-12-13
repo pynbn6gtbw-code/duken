@@ -130,6 +130,26 @@ reverseBtn.addEventListener("click", () => {
   console.log(`Наоборот, перестановок: ${swaps}`);
 });
 
+function bubbleSort(input) {
+  const list = [...input];
+  let comparisons = 0;
+  let swaps = 0;
+
+  for (let i = 0; i < list.length - 1; i++) {
+    for (let j = 0; j < list.length - 1 - i; j++) {
+      comparisons++;
+      if (list[j].price > list[j + 1].price) {
+        swap(list, j, j + 1);
+        swaps++;
+      }
+    }
+  }
+
+  return { list, comparisons, swaps };
+}
+
+SORTERS.bubble = bubbleSort;
+
 // ===== Кнопки способов: способ — в data-sort =====
 methods.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-sort]");
