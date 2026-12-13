@@ -58,6 +58,32 @@ const METHOD_NAMES = {
 };
 const SORTERS = {};
 
+function selectionSort(input) {
+  const list = [...input];
+  let comparisons = 0;
+  let swaps = 0;
+
+  for (let i = 0; i < list.length - 1; i++) {
+    let min = i;
+
+    for (let j = i + 1; j < list.length; j++) {
+      comparisons++;
+      if (list[j].price < list[min].price) {
+        min = j;
+      }
+    }
+
+    if (min !== i) {
+      swap(list, i, min);
+      swaps++;
+    }
+  }
+
+  return { list, comparisons, swaps };
+}
+
+SORTERS.selection = selectionSort;
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
