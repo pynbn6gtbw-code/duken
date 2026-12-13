@@ -277,6 +277,58 @@ benchBtn.addEventListener("click", () => {
     benchOut.textContent = "Сравнений: " + parts.join(", ");
   }
 });
+
+function dataKinds(count) {
+  const randomList = makeProducts(count, 7);
+  const sortedList = [...randomList].sort((a, b) => a.price - b.price);
+  const reversedList = [...sortedList].reverse();
+
+  return [
+    { key: "random", label: "случайные", items: randomList },
+    { key: "sorted", label: "по порядку", items: sortedList },
+    { key: "reversed", label: "наоборот", items: reversedList },
+  ];
+}
+
+const compareBtn = document.querySelector("#compare");
+const compareOut = document.querySelector("#compare-out");
+
+compareBtn.addEventListener("click", () => {
+  const kinds = dataKinds(200);
+  const algoKeys = ["insertion", "selection", "bubble"];
+  const bestByKind = {};
+
+  console.log("нажали «Сравнить все»");
+
+  for (const kind of kinds) {
+    let bestName = "";
+    let bestWork = Infinity;
+
+    for (const key of algoKeys) {
+      const res = SORTERS[key](kind.items);
+      showResult(key, kind.label, res);
+
+      const work = res.comparisons + (res.swaps ?? 0);
+      if (work < bestWork) {
+        bestWork = work;
+        bestName = METHOD_NAMES[key];
+      }
+    }
+
+    bestByKind[kind.key] = bestName;
+  }
+
+  const summary =
+    `Меньше работы: случайные — ${bestByKind.random}, ` +
+    `по порядку — ${bestByKind.sorted}, ` +
+    `наоборот — ${bestByKind.reversed}`;
+
+  console.log(summary);
+  if (compareOut !== null) {
+    compareOut.textContent = summary;
+  }
+});
+
 // ===== Сбросить: исходный порядок =====
 document.querySelector("#reset").addEventListener("click", () => {
   state.list = [...PRODUCTS];
