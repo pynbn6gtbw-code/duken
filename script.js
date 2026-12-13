@@ -239,6 +239,24 @@ methods.addEventListener("click", (event) => {
   render();
 });
 
+function byCategoryThenPrice(a, b) {
+  const byCat = a.category.localeCompare(b.category, "ru");
+  if (byCat !== 0) {
+    return byCat;
+  }
+  return a.price - b.price;
+}
+
+const categoriesBtn = document.querySelector("#categories");
+
+categoriesBtn.addEventListener("click", () => {
+  const list = [...state.list].sort(byCategoryThenPrice);
+  state.list = list;
+  render();
+  console.log("нажали «По отделам»");
+  console.log("По отделам: " + list.map((item) => item.name).join(", "));
+});
+
 // ===== Сбросить: исходный порядок =====
 document.querySelector("#reset").addEventListener("click", () => {
   state.list = [...PRODUCTS];
